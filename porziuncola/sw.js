@@ -1,5 +1,5 @@
 // 이름에 판 번호가 붙은 파일은 저장본을 먼저, 나머지는 인터넷을 먼저 쓴다
-const C='porziuncola';
+const C='hub-porziuncola';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','data/meta.json','manifest.webmanifest','icon-180.png','icon-192.png'])));});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{ const u=new URL(e.request.url); if(e.request.method!=='GET'||u.origin!==location.origin) return;

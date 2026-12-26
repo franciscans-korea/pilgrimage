@@ -2,7 +2,7 @@
 
 프란치스칸 성지를 화면 속에서 걸어서 순례하는 웹앱 모음입니다.
 
-**열기:** https://franciscans.kro.kr/
+**열기:** https://franciscans-korea.github.io/pilgrimage/
 
 - `assisi/` 성 프란치스코 대성당 순례
 - `porziuncola/` 포르치운쿨라 순례
