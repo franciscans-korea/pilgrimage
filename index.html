@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>프란치스칸 성지순례</title>
+<meta name="description" content="프란치스칸 성지를 화면 속에서 걸어서 순례합니다."><meta name="author" content="작은형제회(프란치스코회) 한국관구">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="프란치스칸 성지순례"><meta property="og:description" content="프란치스칸 성지를 화면 속에서 걸어서 순례합니다."><meta property="og:url" content="https://franciscans.kro.kr/"><meta property="og:image" content="https://franciscans.kro.kr/share.jpg">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#1a110b"><link rel="icon" href="icon-porziuncola.png"><link rel="apple-touch-icon" href="icon-porziuncola.png">
+<style>
+:root{--bg:#1a110b;--ink:#f3e9d6;--dim:#d6c4a6;--gold:#d8ab57;--l:max(16px,env(safe-area-inset-left));--r:max(16px,env(safe-area-inset-right))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.5 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",serif;font-weight:600;margin:0;line-height:1.25}
+/* 위(휴대폰) 또는 왼쪽(가로 화면)의 큰 그림과 제목 */
+header{position:relative;display:flex;flex-direction:column;justify-content:flex-end;flex:1 0 clamp(200px,34vh,420px);margin-bottom:-1px;padding:calc(14px + env(safe-area-inset-top)) var(--r) 16px var(--l);isolation:isolate;overflow:hidden}
+header .bg{position:absolute;inset:0;width:100%;height:calc(100% - 3px);object-fit:cover;object-position:50% 22%;z-index:-2}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg),rgba(26,17,11,.78) 74px,rgba(26,17,11,0) 170px),linear-gradient(to bottom left,rgba(26,17,11,.72),rgba(26,17,11,0) 42%)}
+header .logo{position:absolute;top:calc(14px + env(safe-area-inset-top));right:var(--r);width:92px;height:auto}
+h1{font-size:clamp(28px,4.4vmin,44px)}header p{margin:4px 0 0;color:var(--dim)}
+/* 성지 카드: 한 곳에 li 하나. 새 성지는 li 를 복사해 주소, 그림, 아이콘, 지역, 이름, 설명만 바꾼다 */
+ul{list-style:none;margin:0;padding:8px var(--r) 20px var(--l);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+li a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;background:#2a1c13;border-radius:16px;overflow:hidden;outline:2px solid transparent;outline-offset:2px}
+li a:focus-visible,li a:active{outline-color:var(--gold)}
+.pic{position:relative;aspect-ratio:1/1;background:#3a281b}.pic .ph{width:100%;height:100%;object-fit:cover;display:block}
+.pic .ic{position:absolute;left:10px;bottom:-18px;width:46px;height:46px;border-radius:11px;box-shadow:0 0 0 2px #2a1c13}
+.tx{padding:24px 12px 14px}.tx small{display:block;font-size:13px;color:var(--gold);line-height:1.4}
+h2{font-size:18px;letter-spacing:-.02em;margin-top:1px}.tx p{margin:4px 0 0;font-size:13.5px;line-height:1.42;color:var(--dim);text-wrap:pretty}
+footer{padding:0 var(--r) calc(18px + env(safe-area-inset-bottom)) var(--l);color:var(--dim);font-size:13px}footer p{margin:0}
+@media(hover:hover){.pic{overflow:visible}li a:hover{background:#352418}}
+@media(min-width:600px){ul{gap:18px;padding-top:14px}.tx{padding:28px 18px 18px}.tx p{font-size:15px}h2{font-size:23px}.pic{aspect-ratio:4/3}.pic .ic{width:56px;height:56px;border-radius:13px;left:16px}:root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right))}header .logo{width:112px}}
+@media(orientation:landscape) and (min-width:640px){body{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-rows:1fr auto;min-height:100vh}
+header{position:sticky;top:0;grid-row:1/3;height:100vh;height:100dvh;padding-bottom:28px}header .bg{object-position:50% 50%}header::before{background:linear-gradient(to top,rgba(26,17,11,.96),rgba(26,17,11,.72) 96px,rgba(26,17,11,0) 250px),linear-gradient(to bottom right,rgba(26,17,11,.75),rgba(26,17,11,0) 36%)}header .logo{right:auto;left:var(--l)}
+ul{padding-top:24px;align-content:safe center}}
+@media(min-width:1500px) and (orientation:landscape){ul{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
+@media(max-height:480px) and (orientation:landscape){.tx p{font-size:13.5px}h2{font-size:18px}ul{gap:12px;padding-top:14px}h1{font-size:25px}}
+</style></head><body>
+<header><img class="bg" src="hero.jpg" alt=""><img class="logo" src="logo.png" alt="작은형제회(프란치스코회)" width="318" height="140"><h1>프란치스칸 성지순례</h1><p>가고 싶은 곳을 골라, 걸어서 순례합니다.</p></header>
+<ul>
+<li><a href="assisi/"><div class="pic"><img class="ph" src="assisi.jpg" alt=""><img class="ic" src="icon-assisi.png" alt=""></div><div class="tx"><small>아시시</small><h2>성 프란치스코 대성당</h2><p>상부성당과 하부성당, 성인의 무덤</p></div></a></li>
+<li><a href="porziuncola/"><div class="pic"><img class="ph" src="porziuncola.jpg" alt=""><img class="ic" src="icon-porziuncola.png" alt=""></div><div class="tx"><small>아시시</small><h2>포르치운쿨라</h2><p>작은 형제들의 첫 집과 장미 정원</p></div></a></li>
+</ul>
+<footer><p>건물은 사진과 문헌으로 만든 모형입니다.</p><p>© 2026 작은형제회(프란치스코회) 한국관구</p></footer>
+</body></html>
