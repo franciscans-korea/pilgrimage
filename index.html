@@ -28,7 +28,7 @@ footer{padding:0 var(--r) calc(18px + env(safe-area-inset-bottom)) var(--l);colo
 @media(orientation:landscape) and (min-width:640px){body{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-rows:1fr auto;min-height:100vh}
 header{position:sticky;top:0;grid-row:1/3;height:100vh;height:100dvh;padding-bottom:28px}header .bg{object-position:50% 50%}header::before{background:linear-gradient(to top,rgba(26,17,11,.96),rgba(26,17,11,.72) 96px,rgba(26,17,11,0) 250px),linear-gradient(to bottom right,rgba(26,17,11,.75),rgba(26,17,11,0) 36%)}header .logo{right:auto;left:var(--l)}
 ul{padding-top:24px;align-content:safe center}}
-@media(min-width:1500px) and (orientation:landscape){ul{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
+@media(min-width:1500px) and (orientation:landscape){ul{grid-template-columns:repeat(auto-fit,minmax(340px,520px));justify-content:center}}
 @media(max-height:480px) and (orientation:landscape){.tx p{font-size:13.5px}h2{font-size:18px}ul{gap:12px;padding-top:14px}h1{font-size:25px}}
 </style></head><body>
 <header><img class="bg" src="hero.jpg" alt=""><img class="logo" src="logo.png" alt="작은형제회(프란치스코회)" width="318" height="140"><h1>프란치스칸 성지순례</h1><p>가고 싶은 곳을 골라, 걸어서 순례합니다.</p></header>
