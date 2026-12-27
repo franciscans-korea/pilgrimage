@@ -50,13 +50,44 @@ li a{position:relative;border-radius:22px;background:#1a110b;box-shadow:0 18px 5
 ul:has(li:nth-child(4)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:safe center}ul:has(li:nth-child(4)) li{max-width:none}
 footer{position:fixed;left:var(--x);bottom:clamp(22px,3.4vh,40px);padding:0;font-size:clamp(13px,.8vw,17px)}
 }
+/* 홈 화면에 추가: 단추와 안내판 */
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#add{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:0 18px 0 14px;border:1px solid var(--gold);border-radius:99px;background:rgba(20,13,9,.72);color:#ffe7b4;font-size:16px}
+#add svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){#add:hover{background:#352418}}
+#how{width:min(520px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:20px 20px 18px;overflow:auto;overscroll-behavior:contain;border:1px solid rgba(216,171,87,.4);border-radius:22px;background:#1d130c;color:var(--ink)}
+#how::backdrop{background:rgba(6,4,3,.72)}
+#how h2{margin:0 0 6px;font-size:23px}#how>p{margin:0 0 14px;color:var(--dim);font-size:15.5px}
+#how .box{display:flex;flex-direction:column;gap:12px}#how section{padding:14px 16px;border-radius:16px;background:#2a1c13}#how section.mine{box-shadow:inset 0 0 0 1.5px var(--gold)}
+#how h3{margin:0 0 8px;font-size:18px;line-height:1.35;color:#ffe7b4}#how h4{margin:12px 0 4px;font-size:15px;color:var(--gold)}
+#how ol{margin:0;padding-left:1.35em}#how li{margin:0 0 5px;font-size:16px;line-height:1.5}#how section p{margin:8px 0 0;font-size:14.5px;color:var(--dim)}
+#how button{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(216,171,87,.4);background:none}#how #now{margin-bottom:14px;background:var(--gold);color:#1c1108;font-weight:600}#how #shut{margin-top:14px}
 @media(prefers-reduced-motion:reduce){.pic .ph{transition:none!important}}
 </style></head><body>
-<header><picture><source media="(min-width:1000px) and (min-height:600px) and (orientation:landscape)" srcset="hero-wide.jpg"><img class="bg" src="hero.jpg" alt=""></picture><img class="logo" src="logo.png" alt="작은형제회(프란치스코회)" width="318" height="140"><h1>프란치스칸 성지순례</h1><p>가고 싶은 곳을 골라, 걸어서 순례합니다.</p></header>
+<header><picture><source media="(min-width:1000px) and (min-height:600px) and (orientation:landscape)" srcset="hero-wide.jpg"><img class="bg" src="hero.jpg" alt=""></picture><img class="logo" src="logo.png" alt="작은형제회(프란치스코회)" width="318" height="140"><h1>프란치스칸 성지순례</h1><p>가고 싶은 곳을 골라, 걸어서 순례합니다.</p><button id="add" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M12 8v8M8 12h8"/></svg>홈 화면에 추가</button></header>
 <ul>
 <li><a href="assisi/"><div class="pic"><picture><source media="(min-width:1000px) and (min-height:600px) and (orientation:landscape)" srcset="assisi-tall.jpg"><img class="ph" src="assisi.jpg" alt=""></picture><img class="ic" src="icon-assisi.png" alt=""></div><div class="tx"><small>아시시</small><h2>성 프란치스코 대성당</h2><p>상부성당과 하부성당, 성인의 무덤</p></div></a></li>
 <li><a href="porziuncola/"><div class="pic"><picture><source media="(min-width:1000px) and (min-height:600px) and (orientation:landscape)" srcset="porziuncola-tall.jpg"><img class="ph" src="porziuncola.jpg" alt=""></picture><img class="ic" src="icon-porziuncola.png" alt=""></div><div class="tx"><small>아시시</small><h2>포르치운쿨라</h2><p>작은 형제들의 첫 집과 장미 정원</p></div></a></li>
 </ul>
-<footer><p>건물은 사진과 문헌으로 만든 모형입니다.</p><p>© 2026 작은형제회(프란치스코회) 한국관구</p></footer>
-<script>if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<footer><p>성당 안은 사진과 문헌으로 만든 모형입니다. 성당 사진의 출처는 각 성지의 「이용 안내」에 있습니다.</p><p>© 2026 작은형제회(프란치스코회) 한국관구</p></footer>
+<dialog id="how" aria-labelledby="howT"><h2 id="howT" tabindex="-1" autofocus style="outline:none">홈 화면에 추가하기</h2><p id="howP">홈 화면에 아이콘을 만들어 두면 앱처럼 바로 열립니다.</p><button id="now" hidden>바로 추가하기</button>
+<div class="box"><section id="gal"><h3>갤럭시폰</h3><h4>삼성 인터넷</h4><ol><li>화면 아래의 <b>메뉴</b>(줄 세 개)를 누릅니다.</li><li><b>현재 페이지 추가</b>를 누릅니다.</li><li><b>홈 화면</b>을 고르고 <b>추가</b>를 누릅니다.</li></ol><h4>크롬</h4><ol><li>화면 오른쪽 위의 <b>점 세 개</b>를 누릅니다.</li><li><b>홈 화면에 추가</b>를 누릅니다.</li><li><b>설치</b> 또는 <b>추가</b>를 누릅니다.</li></ol></section>
+<section id="ios"><h3>아이폰</h3><ol><li><b>사파리</b>에서 이 페이지를 엽니다.</li><li><b>공유</b>(네모에서 화살표가 위로 나온 그림)를 누릅니다. 보이지 않으면 주소창 옆의 <b>점 세 개</b>를 먼저 누릅니다.</li><li>목록을 올려 <b>홈 화면에 추가</b>를 고릅니다. 보이지 않으면 <b>더 보기</b>를 누릅니다.</li><li>오른쪽 위의 <b>추가</b>를 누릅니다.</li></ol><p>아이폰은 단추 하나로 바로 추가할 수 없어, 이 순서대로 직접 추가하셔야 합니다.</p></section></div>
+<p style="margin:12px 0 0">메뉴 이름과 자리는 휴대폰의 판에 따라 조금 다를 수 있습니다.</p><button id="shut">닫기</button></dialog>
+<script>{
+// 갤럭시(크롬, 삼성 인터넷)는 브라우저가 허락하면 바로 설치 창을 띄우고, 나머지는 안내판을 연다
+const $=q=>document.querySelector(q),U=navigator.userAgent,add=$('#add'),how=$('#how'),now=$('#now');
+const ios=/iP(hone|ad|od)/.test(U)||(!/Android/i.test(U)&&navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), inapp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(U);
+const app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true; let ev=null;
+add.hidden=app; (ios?$('#ios'):/Android/i.test(U)?$('#gal'):{classList:{add(){}}}).classList.add('mine'); if(ios) $('#gal').before($('#ios'));
+if(inapp) $('#howP').textContent='지금은 다른 앱 안에서 열려 있어 추가할 수 없습니다. 먼저 이 화면의 메뉴에서 「다른 브라우저로 열기」를 골라 '+(ios?'사파리':'삼성 인터넷이나 크롬')+'에서 열어 주세요.';
+const show=()=>{how.showModal();how.scrollTop=0;requestAnimationFrame(()=>how.scrollTop=0);};
+const ask=async()=>{ const e=ev; ev=null; now.hidden=true; how.close(); try{await e.prompt();}catch{show();} };
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;now.hidden=false;});
+addEventListener('appinstalled',()=>{ev=null;add.hidden=true;if(how.open)how.close();});
+add.onclick=()=>ev?ask():show(); now.onclick=()=>ev&&ask(); $('#shut').onclick=()=>how.close(); how.onclick=e=>{if(e.target===how)how.close();};
+if(location.hash==='#add'){ history.replaceState(null,'',location.pathname+location.search); if(!app) show(); } // 성당 안의 「전체 화면」 안내에서 넘어온 때
+}
+if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
