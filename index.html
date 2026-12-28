@@ -50,6 +50,13 @@ li a{position:relative;border-radius:22px;background:#1a110b;box-shadow:0 18px 5
 ul:has(li:nth-child(4)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:safe center}ul:has(li:nth-child(4)) li{max-width:none}
 footer{position:fixed;left:var(--x);bottom:clamp(22px,3.4vh,40px);padding:0;font-size:clamp(13px,.8vw,17px)}
 }
+/* 언어 단추: 위쪽에 늘 보인다. 로고의 맞은편 */
+#lang{position:fixed;z-index:5;top:calc(12px + env(safe-area-inset-top));left:var(--l);display:flex;padding:3px;border:1px solid rgba(216,171,87,.55);border-radius:99px;background:rgba(20,13,9,.82)}
+#lang button{min-height:38px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--ink);font-size:15px}#lang [aria-pressed=true]{background:var(--gold);color:#1c1108;font-weight:600}
+header{min-height:max-content;padding-top:calc(72px + env(safe-area-inset-top))}
+@media(orientation:landscape) and (min-width:640px){#lang{left:auto;right:var(--r)}}
+@media(orientation:landscape) and (min-width:640px) and (max-width:999px),(orientation:landscape) and (min-width:640px) and (max-height:599px){ul{padding-top:calc(68px + env(safe-area-inset-top))}}
+@media(min-width:1000px) and (min-height:600px) and (orientation:landscape){header{padding-top:0}#lang{top:clamp(14px,2.2vh,26px);right:var(--x)}}
 /* 홈 화면에 추가: 단추와 안내판 */
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -66,8 +73,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 #how ol{margin:0;padding-left:1.35em}#how li{margin:0 0 5px;font-size:16px;line-height:1.5}#how details p{margin:8px 0 0;font-size:14.5px;color:var(--dim)}
 #how button{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(216,171,87,.4);background:none}#how #now{margin-bottom:14px;background:var(--gold);color:#1c1108;font-weight:600}#how #shut{width:auto;flex:none;min-height:44px;padding:0 18px;border-color:var(--gold);color:#ffe7b4}
 @media(prefers-reduced-motion:reduce){.pic .ph{transition:none!important}}
-</style></head><body>
+</style><!--lang--><script>/* 고른 언어, 없으면 주소의 lang, 그것도 없으면 휴대폰 언어 */{let v;try{v=localStorage.getItem('pilgrimage-lang')}catch{}const u=location.search.match(/[?&]lang=(ko|en)\b/);window.LANG=v==='ko'||v==='en'?v:u?u[1]:/^ko\b/i.test(navigator.language||'')?'ko':'en';if(LANG==='en'){const d=document,q=s=>d.querySelector(s);d.documentElement.lang='en';d.documentElement.classList.add('wait');d.title="Franciscan Pilgrimage";q('link[rel=manifest]').href='manifest-en.webmanifest';q('meta[name=apple-mobile-web-app-title]').content="Pilgrimage"}}</script><style>.wait body{visibility:hidden}:lang(en) body{font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;word-break:normal;overflow-wrap:break-word}:lang(en) :is(h1,h2,#where b,.mk.gate i){font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,"Noto Serif",serif}@media(max-width:360px){:lang(en) h1{font-size:25px}}@media(max-height:480px) and (orientation:landscape){:lang(en) #add{font-size:14.5px;white-space:nowrap}}</style><!--/lang--></head><body>
 <header><picture><source media="(min-width:1000px) and (min-height:600px) and (orientation:landscape)" srcset="hero-wide.jpg"><img class="bg" src="hero.jpg" alt=""></picture><img class="logo" src="logo.png" alt="작은형제회(프란치스코회)" width="318" height="140"><h1>프란치스칸 성지순례</h1><p>가고 싶은 곳을 골라, 걸어서 순례합니다.</p><button id="add" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M12 8v8M8 12h8"/></svg>홈 화면에 추가</button></header>
+<nav id="lang" aria-label="언어 · Language"><button lang="ko" data-l="ko">한국어</button><button lang="en" data-l="en">English</button></nav>
 <ul>
 <li><a href="assisi/"><div class="pic"><picture><source media="(min-width:1000px) and (min-height:600px) and (orientation:landscape)" srcset="assisi-tall.jpg"><img class="ph" src="assisi.jpg" alt=""></picture><img class="ic" src="icon-assisi.png" alt=""></div><div class="tx"><small>아시시</small><h2>성 프란치스코 대성당</h2><p>상부성당과 하부성당, 성인의 무덤</p></div></a></li>
 <li><a href="porziuncola/"><div class="pic"><picture><source media="(min-width:1000px) and (min-height:600px) and (orientation:landscape)" srcset="porziuncola-tall.jpg"><img class="ph" src="porziuncola.jpg" alt=""></picture><img class="ic" src="icon-porziuncola.png" alt=""></div><div class="tx"><small>아시시</small><h2>포르치운쿨라</h2><p>작은 형제들의 첫 집과 장미 정원</p></div></a></li>
@@ -77,14 +85,17 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 <div class="box"><details id="gal"><summary>갤럭시폰</summary><h4>삼성 브라우저 (예전 이름: 삼성 인터넷)</h4><ol><li>화면 오른쪽 아래의 <b>메뉴</b>(줄 세 개)를 누릅니다.</li><li><b>현재 페이지 추가</b>를 누릅니다.</li><li><b>홈 화면</b>을 고르고 <b>추가</b>를 누릅니다.</li></ol><h4>크롬</h4><ol><li>화면 오른쪽 위의 <b>점 세 개</b>를 누릅니다.</li><li><b>설치 및 바로가기 만들기</b>를 누릅니다. <b>홈 화면에 추가</b>로 보이기도 합니다.</li><li><b>설치</b> 또는 <b>추가</b>를 누릅니다.</li></ol></details>
 <details id="ios"><summary>아이폰 · 아이패드</summary><div id="iph"><h4>아이폰 사파리</h4><ol><li><b>사파리</b>에서 이 페이지를 엽니다.</li><li>화면 아래 주소창의 <b>왼쪽 줄 세 개</b>를 누릅니다. 퍼즐 조각처럼 보이기도 합니다.</li><li>맨 위의 <b>공유</b>를 누릅니다.</li><li><b>더 보기</b> 두 개 가운데 <b>아래쪽</b>(아래로 향한 화살표)을 누릅니다.</li><li><b>홈 화면에 추가</b>를 누릅니다.</li><li>오른쪽 위의 <b>추가</b>를 누릅니다.</li></ol><h4>아이폰 크롬</h4><ol><li>주소창 오른쪽의 <b>공유</b>를 누릅니다.</li><li><b>홈 화면에 추가</b>를 누릅니다.</li><li><b>추가</b>를 누릅니다.</li></ol></div><div id="ipa"><h4>아이패드</h4><ol><li><b>사파리</b>에서 이 페이지를 엽니다.</li><li>화면 오른쪽 위의 <b>공유</b>(네모에서 화살표가 위로 나온 그림)를 누릅니다.</li><li><b>홈 화면에 추가</b>를 누릅니다. 보이지 않으면 <b>더 보기</b>를 먼저 누릅니다.</li><li>오른쪽 위의 <b>추가</b>를 누릅니다.</li></ol></div><p><span id="dev">아이폰과 아이패드는</span> 단추 하나로 바로 추가할 수 없어, 이 순서대로 직접 추가하셔야 합니다.</p></details></div>
 <p style="margin:12px 0 0">메뉴 이름과 자리는 휴대폰의 판에 따라 조금 다를 수 있습니다.</p></div></dialog>
+<!--load--><script>if(LANG==='en')document.write('<script src="en.js?0a399772" onerror="document.documentElement.classList.remove(\'wait\')"><\/script>')</script><!--/load-->
 <script>{
 // 갤럭시(크롬, 삼성 브라우저)는 브라우저가 허락하면 바로 설치 창을 띄우고, 나머지는 안내판을 연다
-const $=q=>document.querySelector(q),U=navigator.userAgent,add=$('#add'),how=$('#how'),now=$('#now');
+const T=t=>window.EN&&EN.dict[t]||t, $=q=>document.querySelector(q),U=navigator.userAgent,add=$('#add'),how=$('#how'),now=$('#now');
 const ios=/iP(hone|ad|od)/.test(U)||(!/Android/i.test(U)&&navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), inapp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(U);
 const app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true; let ev=null;
-add.hidden=app; /* 쓰는 휴대폰의 안내만 펼친다 */ const mine=ios?$('#ios'):/Android/i.test(U)?$('#gal'):null; if(mine){mine.classList.add('mine');mine.open=true;} else $('#gal').open=$('#ios').open=true; if(ios){ const pad=!/iP(hone|od)/.test(U); $('#gal').before($('#ios')); $('#ios summary').textContent=pad?'아이패드':'아이폰'; $('#dev').textContent=pad?'아이패드는':'아이폰은';
+add.hidden=app; /* 쓰는 휴대폰의 안내만 펼친다 */ const mine=ios?$('#ios'):/Android/i.test(U)?$('#gal'):null; if(mine){mine.classList.add('mine');mine.open=true;} else $('#gal').open=$('#ios').open=true; if(ios){ const pad=!/iP(hone|od)/.test(U); $('#gal').before($('#ios')); $('#ios summary').textContent=T(pad?'아이패드':'아이폰'); $('#dev').textContent=T(pad?'아이패드는':'아이폰은');
   $(pad?'#iph':'#ipa').hidden=true; if(pad) $('#ipa h4').hidden=true; }
-if(inapp) $('#howP').textContent='지금은 다른 앱 안에서 열려 있어 추가할 수 없습니다. 먼저 이 화면의 메뉴에서 「다른 브라우저로 열기」를 골라 '+(ios?'사파리':'삼성 브라우저나 크롬')+'에서 열어 주세요.';
+if(inapp) $('#howP').textContent=T('지금은 다른 앱 안에서 열려 있어 추가할 수 없습니다. 먼저 이 화면의 메뉴에서 「다른 브라우저로 열기」를 골라 '+(ios?'사파리':'삼성 브라우저나 크롬')+'에서 열어 주세요.');
+for(const b of document.querySelectorAll('#lang button')){ const l=b.dataset.l; b.setAttribute('aria-pressed',l===LANG); b.onclick=()=>{ if(l===LANG) return; let ok=0; try{localStorage.setItem('pilgrimage-lang',l);ok=localStorage.getItem('pilgrimage-lang')===l;}catch{} location.replace(ok?location.pathname:'?lang='+l); }; }
+try{ if(localStorage.getItem('pilgrimage-lang')!==LANG&&/[?&]lang=/.test(location.search)) localStorage.setItem('pilgrimage-lang',LANG); localStorage.length; }catch{ for(const a of document.querySelectorAll('li a')) a.search='?lang='+LANG; } // 저장이 막힌 곳에서는 주소로 넘긴다
 const show=()=>{const b=$('#how .body');how.showModal();b.scrollTop=0;requestAnimationFrame(()=>b.scrollTop=0);};
 const ask=async()=>{ const e=ev; ev=null; now.hidden=true; how.close(); try{await e.prompt();}catch{show();} };
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;now.hidden=false;});
